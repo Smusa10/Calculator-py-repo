@@ -1,40 +1,70 @@
 # This import is for the GUI aspect of the calculaltor
 import tkinter as tk 
 
-#This is to create a window
+# this keeps the original number inside the label
+def press(key):
+    equation_label.set(equation_label.get() + str(key))
+
+def equals():
+    try:  # used 'try' and 'except' blocks for error handling
+        total = str(eval(equation_label.get()))
+        equation_label.set(total)
+    except:   
+        equation_label.set("Error: press C")
+
+def clear():
+    equation_label.set("")  
+
+
 root = tk.Tk()
-#These change the window by using different class names
 root.geometry('450x425')
 root.title("Calculator")
-string_variable = tk.StringVar()
 
+# Stores strings
+equation_label = tk.StringVar()    
 
-# define a function, so when you press a button it returns the text associated with it
-#def display_num():
-    
-    
+# number buttons
+button1 = tk.Button(root, text="1",bg="grey",width=9, height=3, 
+                    command= lambda: press("1"))
+button2 = tk.Button(root, text="2",bg="grey", width=9, height=3,
+                    command= lambda: press("2"))
+button3 = tk.Button(root, text="3",bg="grey", width=9, height=3,
+                    command= lambda: press("3"))
+button4 = tk.Button(root, text="4",bg="grey", width=9, height=3,
+                    command= lambda: press("4"))
+button5 = tk.Button(root, text="5",bg="grey", width=9, height=3,
+                    command= lambda: press("5"))
+button6 = tk.Button(root, text="6",bg="grey", width=9, height=3,
+                    command= lambda: press("6"))
+button7 = tk.Button(root, text="7",bg="grey", width=9, height=3,
+                    command= lambda: press("7"))
+button8 = tk.Button(root, text="8",bg="grey", width=9, height=3,
+                    command= lambda: press("8"))
+button9 = tk.Button(root, text="9",bg="grey", width=9, height=3,
+                    command= lambda: press("9"))
+button0 = tk.Button(root, text="0",bg="grey", width=9, height=3,
+                    command= lambda: press("0"))
 
+# operator buttons
+operator1 = tk.Button(root, text="/", width=13, height=5,
+                      command = lambda: press("/"))
+operator2 = tk.Button(root, text="*", width=13, height=5,
+                      command = lambda: press("*"))
+operator3 = tk.Button(root, text="-", width=13, height=5,
+                      command = lambda: press("-"))
+operator4 = tk.Button(root, text="+", width=13, height=5,
+                      command = lambda: press("+"))
 
-#These are the widgets in the window
-button1 = tk.Button(root, text="1", width=9, height=3)
-button2 = tk.Button(root, text="2", width=9, height=3)
-button3 = tk.Button(root, text="3", width=9, height=3)
-button4 = tk.Button(root, text="4", width=9, height=3)
-button5 = tk.Button(root, text="5", width=9, height=3)
-button6 = tk.Button(root, text="6", width=9, height=3)
-button7 = tk.Button(root, text="7", width=9, height=3)
-button8 = tk.Button(root, text="8", width=9, height=3)
-button9 = tk.Button(root, text="9", width=9, height=3)
-button0 = tk.Button(root, text="0", width=9, height=3)
+operator5 = tk.Button(root, text="=", width=9, height=3,
+                      command= equals)
 
-operator1 = tk.Button(root, text="/", width=13, height=5)
-operator2 = tk.Button(root, text="*", width=13, height=5)
-operator3 = tk.Button(root, text="-", width=13, height=5)
-operator4 = tk.Button(root, text="+", width=13, height=5)
-operator5 = tk.Button(root,text="=", width=9, height=3)
-operator6 = tk.Button(root,text="C", width=9, height=3)
+operator6 = tk.Button(root, text="C", width=9, height=3,
+                      command=clear)
 
-main_output = tk.Label(root, height=6, width=35, bg="white", )
+main_output = tk.Label(root,textvariable=equation_label,
+                    font=('Arial', 15),
+                    height=5, width=23, bg="white")
+
 
 #Add the widgets in blocks, using the .pack() method
 button1.pack()
@@ -76,64 +106,4 @@ main_output.place(x=20, y=15)
 
 
 
-#This keeps the window open 
 root.mainloop()
-
-
-
-
-
-def add (a, b):
-    return a + b
-
-def subtract (a, b):
-    return a - b
-
-def divide (a, b):
-    return a/b
-
-def multiply (a, b):
-    return a*b
-
-
-def x ():
-    first_number = float(input("Enter first number?: "))
-    return first_number
-
-def y():
-    second_number = float(input("Enter second number?: "))
-    return second_number
-
-
-#while(True):
-    operator = input("Choose and operator (+,-,*,/): ")
-    if operator == "+":
-        sum = add(x(),y())
-        print(sum)
-        print("\n")
-    elif operator == "-":
-        sum = subtract(x(),y())
-        print(sum)
-        print("\n")
-    elif operator == "*":
-        sum = multiply(x(),y())
-        print(sum)
-        print("\n")
-    elif operator == "/":
-        sum = divide(x(),y())
-        print(sum)
-        print("\n")
-    else:
-        print("Choose a valid operator from the list!")
-        print("\n")
-        
-
-
-
-
-
-
-
-
-
-    

@@ -1,10 +1,10 @@
-# 📦 My GUI Calculaotr
+# 📦 My GUI Calculator
 > A simple calculator built using tkinter in python.
 
 
 ## 🌟 Highlights
 
-- Error handling implementation
+- ERROR handling implementation
 - SIMPLE to use
 - Very BASIC design
 
